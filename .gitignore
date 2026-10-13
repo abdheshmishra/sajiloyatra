@@ -16,3 +16,7 @@ dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Word documents / screenshots kept locally (and Word lock files)
+*.docx
+~$*

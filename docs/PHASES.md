@@ -23,6 +23,7 @@
 | 2026-10-12 | Phase 1b: customers log in with Nepali mobile + OTP (dev mode prints the SMS; real gateway later), admins keep email + password at `/staff-login`, checkout needs only passenger names + optional email. Migration `MobileOtpLogin`. |
 | 2026-10-12 | Re-exported the database: `scripts/00_full_database.sql` (all tables + data in one file), refreshed `01`/`02`, removed `03`. Test accounts left over from automated testing were removed from the export. Tested on a fresh database: all row counts match. |
 | 2026-10-13 | Free demo hosting prepared: `Dockerfile` (React + API in one container), `render.yaml` (Render, free, Singapore), Neon Postgres, `DemoMode` setting (demo data + OTP on screen), real visitor IP behind proxy, Neon URL support, password removed from appsettings. Tested in Production mode on an empty DB. Git repo initialised. Guide: [hosting-guide.md](hosting-guide.md). |
+| 2026-10-13 | **Demo is live** on Render (free, Singapore) with Neon Postgres. Note: `sajiloyatra.onrender.com` belongs to another Render user, so our service got an address with extra letters; the real address is shown on the Render service page. |
 
 ## Ports and logins
 

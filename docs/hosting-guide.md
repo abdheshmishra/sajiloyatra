@@ -151,7 +151,7 @@ You **don't** need to create any tables. The app does that by itself on its firs
 ### Step 5: Open and test the site
 
 The address is shown at the top of the Render service page, e.g. **https://sajiloyatra.onrender.com**
-(if that name was taken, Render adds a few letters, e.g. `sajiloyatra-abcd.onrender.com`).
+(**the name `sajiloyatra` was already taken by another Render user**, so `https://sajiloyatra.onrender.com` shows someone else's "Tour Booking System" site, not ours. Render added a few letters to our address, e.g. `sajiloyatra-abcd.onrender.com`. Always use the link shown on your service page. To get a nicer name, change it under the service's **Settings → Name**, e.g. `sajiloyatra-nepal`).
 
 Check these:
 
