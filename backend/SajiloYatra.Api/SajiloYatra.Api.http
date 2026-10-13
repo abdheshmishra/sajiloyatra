@@ -1,0 +1,30 @@
+# Sample requests. Open in Visual Studio or VS Code (REST Client extension) and click
+# "Send Request" above a block. The API must be running (dotnet watch run).
+
+@host = http://localhost:5090
+
+### Cities for the From / To boxes
+GET {{host}}/api/cities
+
+### Popular routes
+GET {{host}}/api/routes/popular
+
+### Search buses: Kathmandu (id 1) to Pokhara (id 2). Change the date to today or later.
+GET {{host}}/api/trips/search?fromCityId=1&toCityId=2&date=2026-10-07
+
+### Seat map of one trip
+GET {{host}}/api/trips/1
+
+### Log in as the demo customer; copy "token" from the response into @token below
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "demo@sajiloyatra.com", "password": "Demo@12345" }
+
+###
+@token = {{login.response.body.token}}
+
+### My bookings
+GET {{host}}/api/bookings/mine
+Authorization: Bearer {{token}}

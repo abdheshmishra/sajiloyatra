@@ -1,0 +1,93 @@
+/* =====================================================================
+   layout.css: page shell, header (logo, nav, user menu) and footer.
+   ===================================================================== */
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.app-main { flex: 1; }
+
+/* ---------- Logo ---------- */
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-text { font-family: var(--font-head); font-weight: 700; font-size: 1.32rem; letter-spacing: -0.02em; }
+.logo-sajilo { color: var(--brand); }
+.logo-yatra { color: var(--navy); }
+.logo-light .logo-yatra { color: #fff; }
+.logo-light .logo-sajilo { color: #ff8796; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40; height: var(--header-h);
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; gap: 28px; height: 100%; }
+.main-nav { display: flex; gap: 4px; }
+.main-nav a {
+  padding: 8px 14px; border-radius: 8px; color: var(--ink-2); font-weight: 600; font-size: 0.95rem;
+}
+.main-nav a:hover { background: var(--navy-soft); color: var(--navy); }
+.main-nav a.active { color: var(--brand); }
+.nav-auth-mobile { display: none; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.header-phone { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 600; font-size: 0.9rem; }
+.header-phone .icon { color: var(--brand); }
+.header-auth { display: flex; gap: 6px; }
+.menu-toggle { display: none; border: 0; background: none; padding: 6px; border-radius: 8px; color: var(--ink); }
+
+.user-menu { position: relative; }
+.user-trigger {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface);
+  padding: 4px 10px 4px 4px; border-radius: 999px; font-weight: 600;
+}
+.user-trigger:hover { border-color: var(--line-2); }
+.dropdown {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 6px; animation: pop 0.15s ease;
+}
+.dropdown-head { padding: 10px 12px 12px; border-bottom: 1px solid var(--line); margin-bottom: 6px; display: flex; flex-direction: column; }
+.dropdown-head span { color: var(--muted); font-size: 0.82rem; }
+.dropdown a, .dropdown button {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 8px;
+  border: 0; background: none; color: var(--ink); font-weight: 500; text-align: left; font-size: 0.94rem;
+}
+.dropdown a:hover, .dropdown button:hover { background: var(--navy-soft); color: var(--navy); }
+.dropdown .icon { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #0a1f45; color: #b9c4d8; margin-top: 64px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-top: 56px; padding-bottom: 40px; }
+.footer-brand p { margin: 16px 0; max-width: 320px; font-size: 0.95rem; }
+.site-footer h3 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.site-footer a { color: #b9c4d8; font-size: 0.93rem; }
+.site-footer a:hover { color: #fff; }
+.footer-contact li { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
+.social { display: flex; gap: 8px; }
+.social a {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07); color: #fff;
+}
+.social a:hover { background: var(--brand); color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.footer-bottom-inner { display: flex; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; font-size: 0.85rem; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Responsive header/footer ---------- */
+@media (max-width: 960px) {
+  .header-phone { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 780px) {
+  .menu-toggle { display: block; }
+  .header-auth { display: none; }
+  .user-name { display: none; }
+  .main-nav {
+    display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+    flex-direction: column; background: var(--surface); padding: 16px 20px; gap: 2px; overflow-y: auto;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a { padding: 14px 12px; font-size: 1.05rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav-auth-mobile { display: grid; gap: 10px; margin-top: 18px; }
+  .nav-auth-mobile a { border-bottom: 0 !important; border-radius: 10px !important; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}

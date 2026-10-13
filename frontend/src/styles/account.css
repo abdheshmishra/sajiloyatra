@@ -1,0 +1,100 @@
+/* =====================================================================
+   account.css: login (mobile + OTP, staff), my bookings, profile,
+   print ticket, information pages.
+   ===================================================================== */
+
+/* ---------- Login ---------- */
+.auth-page { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--header-h)); }
+.auth-panel {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(215, 38, 61, 0.4), transparent 45%),
+    linear-gradient(150deg, #08214a, #163f86);
+  color: #fff; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; gap: 22px;
+}
+.auth-panel h2 { color: #fff; font-size: 2rem; max-width: 420px; }
+.auth-panel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.auth-panel li { display: flex; gap: 10px; align-items: center; color: #dbe5f6; }
+.auth-panel li .icon { color: #ff9aa7; }
+.auth-np { font-size: 2.6rem; font-weight: 700; color: rgba(255, 255, 255, 0.12); margin: 12px 0 0; }
+.auth-form-wrap { display: grid; place-items: center; padding: 48px 20px; }
+.auth-card { width: 100%; max-width: 440px; }
+.auth-card h1 { margin-bottom: 4px; }
+.auth-form { margin-top: 22px; }
+.auth-switch { text-align: center; margin-top: 18px; color: var(--muted); }
+.auth-switch a { font-weight: 700; }
+/* Mobile number box with a fixed "+977" in front */
+.phone-input {
+  display: flex; align-items: stretch; height: 52px; background: var(--surface);
+  border: 1.5px solid var(--line-2); border-radius: 10px; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.phone-input:focus-within { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(20, 61, 127, 0.15); }
+.has-error .phone-input { border-color: var(--danger); }
+.phone-prefix {
+  display: flex; align-items: center; padding: 0 12px; font-weight: 600; color: var(--ink-2);
+  border-right: 1px solid var(--line); white-space: nowrap;
+}
+.phone-input input { height: 100%; border: 0; box-shadow: none; font-size: 1.1rem; letter-spacing: 0.04em; }
+.phone-input input:focus { box-shadow: none; }
+
+/* 6-digit code box */
+.otp-input { height: 60px; text-align: center; font-size: 1.8rem; font-weight: 700; letter-spacing: 0.5em; padding-left: 0.5em; }
+.otp-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; flex-wrap: wrap; gap: 8px; }
+
+/* Checkout: the account's verified name + number */
+.contact-verified {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 4px 0 10px;
+  border-radius: 12px; background: var(--success-soft); color: var(--success);
+}
+.contact-verified div { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+.contact-verified span { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+
+.demo-box { margin-top: 18px; padding: 14px; border-radius: 12px; border: 1px dashed var(--line-2); background: var(--surface); display: grid; gap: 6px; font-size: 0.86rem; }
+.demo-box .link-btn { font-weight: 500; font-size: 0.86rem; text-align: left; }
+
+/* ---------- My bookings ---------- */
+.booking-list { display: grid; gap: 12px; }
+.booking-card {
+  display: grid; grid-template-columns: 70px 1fr auto; gap: 18px; align-items: center; padding: 16px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.booking-card:hover { box-shadow: var(--shadow); border-color: #cdd6e4; color: var(--ink); }
+.booking-card.skeleton { min-height: 96px; }
+.booking-date { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70px; border-radius: 14px; background: var(--navy-soft); color: var(--navy); }
+.booking-date strong { font-family: var(--font-head); font-size: 1.5rem; line-height: 1; }
+.booking-date span { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.booking-info h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.booking-info p { margin: 0; }
+.booking-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.booking-right > strong { font-family: var(--font-head); font-size: 1.15rem; }
+
+/* ---------- Profile ---------- */
+.profile-head { display: flex; align-items: center; gap: 16px; }
+
+/* ---------- Print ticket ---------- */
+.lookup-hero { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.lookup-icon { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.lookup-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-top: 22px; text-align: left; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.lookup-form .field { margin: 0; }
+.lookup-form .btn { height: 46px; }
+
+/* ---------- Info pages ---------- */
+.info-page h2 { margin-top: 28px; }
+.info-page p, .info-page li { color: var(--ink-2); }
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+.contact-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.contact-card .icon { color: var(--brand); margin-bottom: 4px; }
+.contact-card span { color: var(--muted); }
+.big-404 { font-family: var(--font-head); font-size: 6rem; font-weight: 700; color: var(--brand); line-height: 1; margin: 0 0 8px; }
+
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-panel { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .booking-card { grid-template-columns: 56px 1fr; }
+  .booking-date { height: 56px; }
+  .booking-right { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; }
+  .lookup-form { grid-template-columns: 1fr; }
+}

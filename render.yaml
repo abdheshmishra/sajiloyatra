@@ -1,0 +1,23 @@
+# Render "Blueprint": tells Render how to run this app, so you don't have to click through
+# every setting. In Render: New → Blueprint → pick this repository.
+# Render then asks you only for the values marked "sync: false" (secrets).
+services:
+  - type: web
+    name: sajiloyatra
+    runtime: docker
+    plan: free
+    region: singapore           # closest Render region to Nepal = faster pages
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true            # every git push to main updates the live site
+    envVars:
+      # Neon connection string, e.g. postgresql://user:pass@ep-xxx.aws.neon.tech/neondb?sslmode=require
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      # Secret key for signing logins (JWT). Render makes a random one for you.
+      - key: Jwt__Key
+        generateValue: true
+      # Demo mode: demo data + the OTP shown on screen (no real SMS yet). Set to false later.
+      - key: DemoMode
+        value: "true"

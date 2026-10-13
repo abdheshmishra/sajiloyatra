@@ -1,0 +1,12 @@
+/* =====================================================================
+   print.css: when printing (or "Save as PDF"), show only the ticket.
+   ===================================================================== */
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff; }
+  .site-header, .site-footer, .no-print, .toasts, .skip-link, .lookup-hero { display: none !important; }
+  .ticket-page { padding: 0; max-width: none; }
+  .ticket { box-shadow: none; border-color: #999; break-inside: avoid; }
+  .ticket-grid, .ticket-notes { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; }
+}
